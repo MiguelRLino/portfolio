@@ -1,0 +1,245 @@
+/* Painel lateral de tarefas */
+.side-panel {
+  flex: none;
+  width: 190px;
+  padding: 11px;
+  overflow-y: auto;
+  background: linear-gradient(#7ba0e4, #6277d4);
+}
+
+.task-pane + .task-pane {
+  margin-top: 13px;
+}
+
+.task-pane h2 {
+  padding: 4px 10px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #fff, #c8d6f8);
+  color: #1f4296;
+  font-weight: 700;
+}
+
+.task-pane > div {
+  padding: 8px 10px;
+  border: 1px solid #fff;
+  border-top: 0;
+  background: #d8e1f8;
+}
+
+@container (max-width: 560px) {
+  .side-panel {
+    display: none;
+  }
+}
+
+/* Explorador */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding: 3px 5px;
+  border-bottom: 1px solid #d3cfbd;
+  background: linear-gradient(#f6f4ea, #e9e5d2);
+}
+
+.toolbar-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  background: none;
+}
+
+.toolbar-button:is(:hover, :focus):not(:disabled) {
+  border-color: #cfcbb9;
+  background: linear-gradient(#fff, #efecdf);
+  box-shadow: none;
+}
+
+.toolbar-button:disabled {
+  color: #858270;
+}
+
+.toolbar-button:disabled img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.address-bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  padding: 3px 6px;
+  border-bottom: 1px solid #c2beac;
+  color: #5f5c4b;
+}
+
+.address-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  overflow: hidden;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  color: #000;
+  white-space: nowrap;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  color: #000;
+  text-align: left;
+}
+
+button.list-item:is(:hover, :focus, :active):not(:disabled) {
+  border-color: #a9c2ee;
+  background: #e8f0fd;
+  box-shadow: none;
+}
+
+.section-heading {
+  margin-bottom: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, #6f95e0, transparent) 1;
+  color: #16388c;
+  font-weight: 700;
+}
+
+/* Currículo */
+.paper {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 26px 30px;
+  border: 1px solid #8d8b80;
+  background: #fff;
+  box-shadow: 3px 3px 4px rgb(0 0 0 / 0.3);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@container (max-width: 560px) {
+  .paper {
+    padding: 18px 16px;
+  }
+}
+
+/* Contato */
+.contact-header {
+  display: flex;
+  flex: none;
+  gap: 11px;
+  padding: 12px;
+  border-bottom: 1px solid #86a8dc;
+  background: linear-gradient(#f4f9ff, #bcd5f8);
+}
+
+.contact-body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  background: linear-gradient(#fff 60%, #e2edfc);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #000;
+  text-decoration: none;
+}
+
+a.contact-item:is(:hover, :focus-visible) {
+  border-color: #86a8dc;
+  background: linear-gradient(#f4f9ff, #d5e5fb);
+  outline: none;
+}
+
+.contact-item-offline img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* Terminal */
+.terminal {
+  flex: 1;
+  min-height: 0;
+  padding: 5px 7px;
+  overflow-y: auto;
+  background: #000;
+  color: #d0d0d0;
+  font-family: var(--font-console);
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: text;
+}
+
+.terminal-line {
+  min-height: 1.35em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  caret-color: #fff;
+}
+
+@media (max-width: 767px) {
+  /* 16px evita o zoom automático do iOS ao focar o campo. */
+  .terminal input[type="text"] {
+    font-size: 16px;
+  }
+}
+
+/* Configurações */
+.wallpaper-option {
+  flex: 1 1 100px;
+  min-width: 0;
+  padding: 4px;
+  border: 2px solid transparent;
+  background: none;
+}
+
+.wallpaper-option[aria-pressed="true"]:not(:disabled) {
+  border-color: #2f62c0;
+  background: #dbe6fa;
+  box-shadow: none;
+}
+
+.wallpaper-preview {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 4px;
+  border: 1px solid #555;
+  background: #3b72c4 center / cover;
+}

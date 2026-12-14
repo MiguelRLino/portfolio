@@ -1,0 +1,21 @@
+/* A XP.css fica em uma camada própria para que os nossos estilos e as
+   classes do Tailwind sempre tenham prioridade sobre ela. */
+@layer theme, base, xp, components, utilities;
+
+@import "tailwindcss";
+@import "./vendor/xp.css" layer(xp);
+@import "./base.css" layer(components);
+@import "./desktop.css" layer(components);
+@import "./window.css" layer(components);
+@import "./taskbar.css" layer(components);
+@import "./start-menu.css" layer(components);
+@import "./controls.css" layer(components);
+@import "./applications.css" layer(components);
+
+@theme {
+  --font-sans: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-title: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+  --font-console: "Lucida Console", Consolas, "Courier New", monospace;
+  --color-face: #ece9d8;
+  --color-link: #0b3fb8;
+}

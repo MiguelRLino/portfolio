@@ -1,0 +1,76 @@
+:root {
+  --ui-font: 12px;
+  --taskbar-height: 30px;
+  --arrow: url("/cursors/arrow.svg") 1 1, default;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--ui-font);
+  color: #000;
+  background: #3b72c4;
+  cursor: var(--arrow);
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+label,
+select,
+.window,
+.status-bar-field {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button,
+label {
+  cursor: var(--arrow);
+}
+
+a {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+}
+
+::selection {
+  background: #2f62c0;
+  color: #fff;
+}
+
+/* Conteúdo de src/data que ainda não foi preenchido. */
+.placeholder {
+  background: #fff6b8;
+  color: #4a3b00;
+  padding: 0 2px;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 767px), (max-height: 480px) {
+  :root {
+    --ui-font: 14px;
+    --taskbar-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

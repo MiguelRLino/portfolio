@@ -1,0 +1,236 @@
+.xp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 75px;
+  min-height: 25px;
+  padding: 2px 12px;
+  border: 1px solid #1c4a80;
+  border-radius: 3px;
+  background: linear-gradient(#fff, #efede5 86%, #d9d2c6);
+  color: #000;
+  text-decoration: none;
+}
+
+.xp-button:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #f7c264;
+}
+
+.xp-button:focus-visible {
+  box-shadow: inset 0 0 0 2px #a3c0ee;
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+.xp-button:active:not(:disabled) {
+  background: linear-gradient(#d4d0c6, #e8e6de);
+}
+
+.xp-button:disabled {
+  border-color: #c5c1b2;
+  background: #f3f1e8;
+  color: #77745f;
+  text-shadow: 1px 1px #fff;
+}
+
+.xp-button:disabled img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.xp-link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.xp-link:focus-visible {
+  outline: 1px dotted currentcolor;
+  outline-offset: 1px;
+}
+
+/* Botões que parecem links, no balão e nas barras laterais. */
+.pane-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #1f4bb0;
+  text-align: left;
+  text-decoration: none;
+}
+
+.pane-item:is(:hover, :focus, :active):not(:disabled) {
+  background: none;
+  box-shadow: none;
+  color: #2a62d8;
+  text-decoration: underline;
+}
+
+.pane-item:focus-visible {
+  outline: 1px dotted #1f4bb0;
+}
+
+.pane-item:disabled {
+  color: #66708c;
+}
+
+.menu-bar {
+  display: flex;
+  flex: none;
+  padding: 1px 2px;
+  border-bottom: 1px solid #d3cfbd;
+  background: var(--color-face);
+}
+
+.menu-bar-trigger,
+.menu-item {
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.menu-bar-trigger {
+  padding: 3px 7px;
+}
+
+.menu-bar-trigger:is(:hover, :focus, [aria-expanded="true"]):not(:disabled),
+.menu-item:is(:hover, :focus):not(:disabled) {
+  background: #2f62c0;
+  box-shadow: none;
+  color: #fff;
+  outline: none;
+}
+
+.menu-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 170px;
+  padding: 2px;
+  border: 1px solid #aca899;
+  background: #fff;
+  box-shadow: 3px 3px 4px rgb(0 0 0 / 0.35);
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 4px 22px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu-item:disabled {
+  color: #8d8a7a;
+}
+
+.xp-status-bar {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border-top: 1px solid #cfcbb9;
+  background: var(--color-face);
+}
+
+.xp-status-bar > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1px 6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xp-status-bar > span + span {
+  flex: 0 1 auto;
+  border-left: 1px solid #cfcbb9;
+  box-shadow: inset 1px 0 #fff;
+}
+
+.xp-tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.xp-tabs menu[role="tablist"] {
+  flex: none;
+  margin: 0 0 -1px;
+  padding: 2px 4px 0;
+}
+
+.xp-tabs menu[role="tablist"] button {
+  min-width: 0;
+  min-height: 24px;
+  margin: 0 2px 0 0;
+  padding: 3px 9px;
+  border: 1px solid #919b9c;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#fff, #f3f2ea);
+  box-shadow: none;
+}
+
+.xp-tabs menu[role="tablist"] button:is(:hover, [aria-selected="true"]) {
+  padding-top: 1px;
+  border-top: 3px solid #ec9a2c;
+}
+
+.xp-tabs menu[role="tablist"] button[aria-selected="true"] {
+  position: relative;
+  z-index: 3;
+  background: #fcfcfe;
+}
+
+.xp-tabs [role="tabpanel"] {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+}
+
+.xp-tabs [role="tabpanel"]:focus-visible {
+  outline: 1px dotted #444;
+  outline-offset: -4px;
+}
+
+.xp-fieldset {
+  margin: 0;
+  padding: 8px 11px 10px;
+  border: 1px solid #d0cfbf;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.xp-fieldset legend {
+  padding: 0 3px;
+  color: #1746c0;
+}
+
+@media (max-width: 767px), (max-height: 480px) {
+  .xp-button {
+    min-height: 40px;
+  }
+
+  .pane-item,
+  .menu-bar-trigger,
+  .menu-item {
+    padding-block: 9px;
+  }
+
+  .xp-tabs menu[role="tablist"] button {
+    min-height: 38px;
+  }
+}

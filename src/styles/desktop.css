@@ -1,0 +1,129 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.desktop-area {
+  position: absolute;
+  inset: 0 0 var(--taskbar-height);
+  isolation: isolate;
+}
+
+.desktop-icons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 6px;
+}
+
+.icon-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 78px);
+  grid-auto-columns: 88px;
+  height: 100%;
+}
+
+/* Novos projetos preenchem colunas da direita para a esquerda. */
+.icon-grid-end {
+  direction: rtl;
+}
+
+.desktop-icon {
+  direction: ltr;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  justify-self: center;
+  gap: 3px;
+  width: 84px;
+  min-width: 0;
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  touch-action: manipulation;
+}
+
+.desktop-icon:is(:hover, :active, :focus):not(:disabled) {
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.desktop-icon-image {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.desktop-icon-image > .shortcut-arrow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.desktop-icon-label {
+  padding: 1px 3px;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 2px #000, 1px 1px 2px #000, 0 1px 3px rgb(0 0 0 / 0.8);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.desktop-icon:hover .desktop-icon-label {
+  text-decoration: underline;
+}
+
+.desktop-icon:focus-visible .desktop-icon-label {
+  background: #2f62c0;
+  border: 1px dotted #ffd98a;
+  text-shadow: none;
+}
+
+.desktop-icon:focus-visible .desktop-icon-image,
+.desktop-icon:active .desktop-icon-image {
+  filter: brightness(0.8) saturate(1.3);
+}
+
+@media (max-width: 767px), (max-height: 480px) {
+  .desktop-icons {
+    display: block;
+    overflow: hidden auto;
+    padding: 14px 6px;
+  }
+
+  .icon-grid,
+  .icon-grid-end {
+    direction: ltr;
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    row-gap: 12px;
+    height: auto;
+  }
+
+  .icon-grid-end {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgb(255 255 255 / 0.45);
+  }
+
+  .desktop-icon-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .desktop-icon-label {
+    font-size: 13px;
+  }
+}
